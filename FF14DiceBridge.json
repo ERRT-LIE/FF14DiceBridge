@@ -1,0 +1,16 @@
+{
+  "Name": "FF14 骰子桥",
+  "InternalName": "FF14DiceBridge",
+  "Author": "local",
+  "Punchline": "把海豹核心的骰子接进 FF14 聊天框",
+  "Description": "在 127.0.0.1 上起一个 OneBot v11 反向 WebSocket 端点，海豹核心连进来以后，游戏内聊天里以 . 开头的指令会被转发给海豹，海豹的回复再打回游戏聊天。",
+  "ApplicableVersion": "any",
+  "Tags": ["dice", "trpg"],
+  "CategoryTags": ["other"],
+  "DalamudApiLevel": 15,
+  "AssemblyVersion": "1.0.0.0",
+  "RepoUrl": "",
+  "LoadPriority": 0,
+  "IsHide": false,
+  "IsTestingExclusive": false
+}

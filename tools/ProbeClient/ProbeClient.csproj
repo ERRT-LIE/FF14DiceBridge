@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>ProbeClient</AssemblyName>
+    <NoWarn>CS8500</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\src\OneBotLink.cs" />
+    <Compile Include="..\..\src\OneBotBridge.cs" />
+    <Compile Include="..\..\src\ChatChannels.cs" />
+    <Compile Include="..\..\src\Configuration.cs" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,48 @@
+name: release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Download Dalamud dev assemblies
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP 'dalamud'
+          New-Item -ItemType Directory -Force -Path $dir | Out-Null
+          $zip = Join-Path $env:RUNNER_TEMP 'dalamud.zip'
+          Invoke-WebRequest -Uri 'https://goatcorp.github.io/dalamud-distrib/latest.zip' -OutFile $zip
+          Expand-Archive $zip -DestinationPath $dir -Force
+
+      - name: Build
+        shell: pwsh
+        run: |
+          $dalamud = Join-Path $env:RUNNER_TEMP 'dalamud'
+          dotnet build src\FF14DiceBridge.csproj -c Release -p:DalamudDevPath="$dalamud"
+
+      - name: Package
+        shell: pwsh
+        run: |
+          .\pack.ps1 -SkipBuild
+          Copy-Item .\dist\FF14DiceBridge-1.0.0.0.zip .\dist\FF14DiceBridge.zip -Force
+
+      - name: Upload release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/FF14DiceBridge.zip
+          generate_release_notes: true

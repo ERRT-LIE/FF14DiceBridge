@@ -2,7 +2,7 @@
 
 把 [海豹核心](https://github.com/sealdice/sealdice-core) 的骰子搬进最终幻想14的聊天框：队伍里敲 `/p .r 1d100`，海豹算完，结果直接出现在同一个频道。
 
-![build](https://github.com/__OWNER__/__REPO__/actions/workflows/build.yml/badge.svg)
+![build](https://github.com/ERRT-LIE/FF14DiceBridge/actions/workflows/build.yml/badge.svg)
 ![license](https://img.shields.io/badge/license-MIT-blue)
 ![dalamud](https://img.shields.io/badge/Dalamud-API%2015-6f42c1)
 
@@ -30,14 +30,14 @@
 游戏内 `/xlplugins` → 设置 → 自定义插件仓库 → 添加：
 
 ```
-https://raw.githubusercontent.com/__OWNER__/__REPO__/main/repo.json
+https://raw.githubusercontent.com/ERRT-LIE/FF14DiceBridge/main/repo.json
 ```
 
 然后在「所有插件」里搜「骰子桥」→ 安装。更新时点一下即可。
 
 ### 方式二：手动装
 
-下载 [Releases](https://github.com/__OWNER__/__REPO__/releases/latest) 里的 `FF14DiceBridge.zip`，解压到：
+下载 [Releases](https://github.com/ERRT-LIE/FF14DiceBridge/releases/latest) 里的 `FF14DiceBridge.zip`，解压到：
 
 ```
 %APPDATA%\XIVLauncherCN\installedPlugins\FF14DiceBridge\1.0.0.0\
@@ -49,7 +49,7 @@ https://raw.githubusercontent.com/__OWNER__/__REPO__/main/repo.json
 ### 方式三：clone 自己编
 
 ```powershell
-git clone https://github.com/__OWNER__/__REPO__.git
+git clone https://github.com/ERRT-LIE/FF14DiceBridge.git
 cd FF14DiceBridge
 .\install.ps1      # 编译 + 复制到 installedPlugins / devPlugins
 ```

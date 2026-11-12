@@ -51,7 +51,7 @@ def add_inline(paragraph, text):
         if not token:
             continue
         if token.startswith("**") and token.endswith("**") and len(token) > 4:
-            run = paragraph.add_run(token[2:-2])
+            run = paragraph.add_run(token[2:-2].replace("`", ""))
             run.bold = True
         elif token.startswith("`") and token.endswith("`") and len(token) > 2:
             run = paragraph.add_run(token[1:-1])

@@ -6,7 +6,7 @@
     产出 dist\FF14DiceBridge-<版本>-完整包.zip，解压后目录结构：
       README.md
       install.ps1 / setup-seadice-account.ps1 / diagnose.ps1 / enable-devplugin.ps1
-      plugin\   ← 直接对应 installedPlugins\FF14DiceBridge\1.0.0.0\
+      plugin\   ← 直接对应 installedPlugins\FF14DiceBridge\1.1.0.0\
       docs\     ← 操作手册 md / docx / pdf
       repo\     ← pluginmaster.json + FF14DiceBridge.zip + serve-repo.ps1
 #>
@@ -17,7 +17,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $dist = Join-Path $root 'dist'
-$version = '1.0.0.0'
+$version = '1.1.0.0'
 $name = "FF14DiceBridge-$version"
 
 Write-Host '[1/4] 打包插件…' -ForegroundColor Cyan

@@ -23,7 +23,15 @@ function Ok([string]$text) { Write-Host "  [OK]   $text" -ForegroundColor Green 
 function Bad([string]$text) { Write-Host "  [!!]   $text" -ForegroundColor Red; $problems.Add($text) }
 function Info([string]$text) { Write-Host "  [..]   $text" }
 
-$dllPath = Join-Path $env:APPDATA 'XIVLauncherCN\installedPlugins\FF14DiceBridge\1.0.0.0\FF14DiceBridge.dll'
+# 自动找当前装的版本号目录，避免每次发版都要改脚本
+$instRoot = Join-Path $env:APPDATA 'XIVLauncherCN\installedPlugins\FF14DiceBridge'
+$dllPath = $null
+if (Test-Path $instRoot) {
+    $dllPath = Get-ChildItem $instRoot -Recurse -Filter 'FF14DiceBridge.dll' -ErrorAction SilentlyContinue |
+        Sort-Object LastWriteTime -Descending |
+        Select-Object -First 1 -ExpandProperty FullName
+}
+if (-not $dllPath) { $dllPath = Join-Path $instRoot '1.1.0.0\FF14DiceBridge.dll' }
 $devPath = Join-Path $env:APPDATA 'XIVLauncherCN\devPlugins\FF14DiceBridge\FF14DiceBridge.dll'
 $logPath = Join-Path $env:APPDATA 'XIVLauncherCN\dalamud.log'
 

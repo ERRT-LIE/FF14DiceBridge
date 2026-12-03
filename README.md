@@ -40,7 +40,7 @@ https://raw.githubusercontent.com/ERRT-LIE/FF14DiceBridge/main/repo.json
 下载 [Releases](https://github.com/ERRT-LIE/FF14DiceBridge/releases/latest) 里的 `FF14DiceBridge.zip`，解压到：
 
 ```
-%APPDATA%\XIVLauncherCN\installedPlugins\FF14DiceBridge\1.0.0.0\
+%APPDATA%\XIVLauncherCN\installedPlugins\FF14DiceBridge\1.1.0.0\
 ├── FF14DiceBridge.dll
 ├── FF14DiceBridge.json
 └── FF14DiceBridge.pdb
@@ -101,11 +101,19 @@ cd FF14DiceBridge
 | 指令 | 作用 |
 | --- | --- |
 | `/dicebridge` | 看状态 |
-| `/dicebridge on` / `off` | 开关转发 |
+| `/dicebridge toggle` | 一键切换总开关（绑宏用） |
+| `/dicebridge on` / `off` | 固定开 / 关转发 |
+| `/dicebridge say` | 切换「说话」频道转发；也可 `say on` / `say off` |
 | `/dicebridge url ws://127.0.0.1:54131/ws` | 改海豹端点 |
 | `/dicebridge prefix .。` | 改触发前缀 |
 | `/dicebridge debug` | 打印 OneBot 原始帧 |
 | `/dicebridge test` | 往小队频道发自检消息 |
+
+命令**可以在游戏宏里执行**，做一个热键栏宏即可一键开关：
+
+```
+/dicebridge toggle
+```
 
 ## 排错
 
@@ -127,7 +135,7 @@ dotnet build src\FF14DiceBridge.csproj -c Release
 
 `Dalamud.dll`、`FFXIVClientStructs.dll`、`Lumina.dll`、`InteropGenerator.Runtime.dll`
 
-CI（`.github/workflows/build.yml`）会自动下载 Dalamud 开发程序集再构建；打 tag（`v1.0.0`）会触发 `release.yml`，构建并把 `FF14DiceBridge.zip` 作为 Release 附件发布。
+CI（`.github/workflows/build.yml`）会自动下载 Dalamud 开发程序集再构建；打 tag（`v1.1.0`）会触发 `release.yml`，构建并把 `FF14DiceBridge.zip` 作为 Release 附件发布。
 
 真机联调（会用本机正在跑的海豹掷两次，验证不同角色名对应不同身份）：
 

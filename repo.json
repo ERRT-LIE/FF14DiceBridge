@@ -7,7 +7,7 @@
     "Tags": ["dice", "trpg", "海豹", "跑团"],
     "CategoryTags": ["other"],
     "InternalName": "FF14DiceBridge",
-    "AssemblyVersion": "1.0.0.0",
+    "AssemblyVersion": "1.1.0.0",
     "ApplicableVersion": "any",
     "DalamudApiLevel": 15,
     "MinimumDalamudVersion": null,

@@ -8,7 +8,7 @@
   "Tags": ["dice", "trpg"],
   "CategoryTags": ["other"],
   "DalamudApiLevel": 15,
-  "AssemblyVersion": "1.0.0.0",
+  "AssemblyVersion": "1.1.0.0",
   "RepoUrl": "",
   "LoadPriority": 0,
   "IsHide": false,

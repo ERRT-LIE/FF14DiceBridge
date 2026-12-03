@@ -14,7 +14,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
-$version = '1.0.0.0'
+$version = '1.1.0.0'
 
 # 1) 找 DLL：发布包 > 编译产物 > dist\stage
 $packed = Join-Path $root 'plugin'

@@ -18,7 +18,7 @@ $proj = Join-Path $root 'src\FF14DiceBridge.csproj'
 $out = Join-Path $root 'src\bin\Release'
 $dist = Join-Path $root 'dist'
 $stage = Join-Path $dist 'stage'
-$version = '1.0.0.0'
+$version = '1.1.0.0'
 
 if (-not $SkipBuild) {
     Write-Host '[1/3] 编译…' -ForegroundColor Cyan

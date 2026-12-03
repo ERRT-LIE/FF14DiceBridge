@@ -46,14 +46,15 @@ public sealed class Plugin : IDalamudPlugin
         _chat.ChatMessage += OnChatMessage;
         _commands.AddHandler(CommandName, new CommandInfo(OnCommand)
         {
-            HelpMessage = "骰子桥：/dicebridge 看状态，on|off 开关，url ws://127.0.0.1:54131/ws 改地址，prefix .。 改触发符",
+            HelpMessage = "骰子桥：/dicebridge 看状态；toggle 总开关；say [on|off] 说话频道开关；url/prefix/debug/test",
             ShowInHelp = true,
+            AllowedInMacros = true,
         });
 
         StartBridge();
 
         Print($"已加载，{_bridge.StatusText}");
-        Print("海豹里建一个 OneBot v11 账号：连接方式选「反向 WS（海豹做服务端）」，地址 127.0.0.1:54131，QQ 号 10000。");
+        Print("宏按键：/dicebridge toggle 开/关总转发，/dicebridge say 开/关说话频道。海豹账号：反向 WS，127.0.0.1:54131，QQ 10000。");
     }
 
     private void StartBridge()
@@ -71,6 +72,12 @@ public sealed class Plugin : IDalamudPlugin
         var kind = message.LogKind;
         var channel = ChatChannels.FromChatType(kind);
         if (channel == null)
+        {
+            return;
+        }
+
+        // 说话频道可以单独关掉，避免身边玩家的闲聊被转发
+        if (channel.Type == XivChatType.Say && !_config.SayEnabled)
         {
             return;
         }
@@ -208,6 +215,43 @@ public sealed class Plugin : IDalamudPlugin
         var parts = input.Split(' ', StringSplitOptions.RemoveEmptyEntries);
         switch (parts[0].ToLowerInvariant())
         {
+            case "toggle":
+                _config.Enabled = !_config.Enabled;
+                SaveConfig();
+                Print(_config.Enabled ? "骰子转发：已开启" : "骰子转发：已关闭");
+                break;
+
+            case "say":
+                if (parts.Length > 1)
+                {
+                    var value = parts[1].ToLowerInvariant();
+                    if (value is "on" or "1" or "开")
+                    {
+                        _config.SayEnabled = true;
+                    }
+                    else if (value is "off" or "0" or "关")
+                    {
+                        _config.SayEnabled = false;
+                    }
+                    else if (value is "toggle" or "t")
+                    {
+                        _config.SayEnabled = !_config.SayEnabled;
+                    }
+                    else
+                    {
+                        Print("用法：/dicebridge say [on|off]");
+                        break;
+                    }
+                }
+                else
+                {
+                    _config.SayEnabled = !_config.SayEnabled;
+                }
+
+                SaveConfig();
+                Print(_config.SayEnabled ? "说话频道转发：已开启" : "说话频道转发：已关闭");
+                break;
+
             case "on":
                 _config.Enabled = true;
                 SaveConfig();
@@ -270,6 +314,7 @@ public sealed class Plugin : IDalamudPlugin
     {
         Print("—— FF14 骰子桥 ——");
         Print(_config.Enabled ? "状态：开启" : "状态：已关闭");
+        Print(_config.SayEnabled ? "说话频道：开启" : "说话频道：关闭");
         Print(_bridge != null ? _bridge.StatusText : "未启动");
         Print("海豹端点：" + _config.ServerUrl);
         Print("触发前缀：" + _config.Prefixes);

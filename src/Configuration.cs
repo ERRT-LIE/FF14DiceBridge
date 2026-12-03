@@ -9,6 +9,9 @@ public sealed class Configuration : IPluginConfiguration
     /// <summary>是否把游戏内聊天转发给海豹核心。</summary>
     public bool Enabled { get; set; } = true;
 
+    /// <summary>是否转发「说话」频道（Say）。单独开关，方便用宏只控制说话频道。</summary>
+    public bool SayEnabled { get; set; } = true;
+
     /// <summary>海豹核心的 OneBot 反向 WS 端点（海豹作为服务端监听，本插件主动连过去）。</summary>
     public string ServerUrl { get; set; } = "ws://127.0.0.1:54131/ws";
 

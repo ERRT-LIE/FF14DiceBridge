@@ -22,7 +22,11 @@ $name = "FF14DiceBridge-$version"
 
 Write-Host '[1/4] 打包插件…' -ForegroundColor Cyan
 if ($SkipBuild) { & (Join-Path $root 'pack.ps1') -SkipBuild } else { & (Join-Path $root 'pack.ps1') }
-if ($LASTEXITCODE -ne 0) { throw 'pack.ps1 失败' }
+# pack.ps1 是脚本，不会设置 $LASTEXITCODE；用产物是否存在来判断
+$built = Get-ChildItem $dist -Filter 'FF14DiceBridge-*.zip' -ErrorAction SilentlyContinue |
+    Sort-Object LastWriteTime -Descending |
+    Select-Object -First 1
+if (-not $built) { throw 'pack.ps1 没有产出 zip' }
 
 $stage = Join-Path $dist 'stage'
 if (-not (Test-Path (Join-Path $stage 'FF14DiceBridge.dll'))) { throw 'dist\stage 里没有 dll' }

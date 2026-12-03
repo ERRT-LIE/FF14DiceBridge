@@ -39,7 +39,13 @@ jobs:
         shell: pwsh
         run: |
           .\pack.ps1 -SkipBuild
-          Copy-Item .\dist\FF14DiceBridge-1.0.0.0.zip .\dist\FF14DiceBridge.zip -Force
+          # 版本号会变，按最新产物自动取，不写死文件名
+          $zip = Get-ChildItem .\dist -Filter 'FF14DiceBridge-*.zip' |
+            Sort-Object LastWriteTime -Descending |
+            Select-Object -First 1
+          if (-not $zip) { throw '没找到打包产物' }
+          Copy-Item $zip.FullName .\dist\FF14DiceBridge.zip -Force
+          Write-Host "发布资产来自 $($zip.Name)"
 
       - name: Upload release asset
         uses: softprops/action-gh-release@v2
